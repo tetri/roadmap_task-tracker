@@ -2,6 +2,8 @@
 
 A simple command-line task manager that stores tasks in a JSON file. Built with Python 3 using only the standard library.
 
+Project page: https://roadmap.sh/projects/task-tracker
+
 ## Requirements
 
 - Python 3.9+
