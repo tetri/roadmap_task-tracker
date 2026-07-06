@@ -4,7 +4,15 @@ A simple command-line task manager that stores tasks in a JSON file. Built with 
 
 ## Requirements
 
-- Python 3.6+
+- Python 3.9+
+
+## Quick start
+
+```bash
+git clone https://github.com/tetri/roadmap_task-tracker.git
+cd roadmap_task-tracker
+python task_cli.py add "Buy groceries"
+```
 
 ## Usage
 
@@ -48,16 +56,30 @@ python task_cli.py mark-done 1
 python task_cli.py list
 
 # By status
-python task_cli.py list done
-python task_cli.py list todo
-python task_cli.py list in-progress
+python task_cli.py list done     # completed tasks
+python task_cli.py list todo     # not started
+python task_cli.py list in-progress  # currently being worked on
+```
+
+## Project structure
+
+```
+src/
+  task_tracker/
+    __init__.py      # Public API exports
+    models.py        # Task dataclass
+    storage.py       # JSON file I/O
+    service.py       # Business logic
+    exceptions.py    # Domain exceptions
+    cli.py           # CLI argument parsing
+task_cli.py          # Entry point
+tests.py             # Unit tests
+docs/adr/            # Architecture Decision Records
 ```
 
 ## Storage
 
 Tasks are saved to `tasks.json` in the project directory. The file is created automatically on first use.
-
-Each task has the following structure:
 
 ```json
 {
@@ -69,16 +91,19 @@ Each task has the following structure:
 }
 ```
 
-- **id** — unique identifier
-- **description** — short description of the task
-- **status** — `todo`, `in-progress`, or `done`
-- **createdAt** — ISO timestamp of creation
-- **updatedAt** — ISO timestamp of last update
-
 ## Testing
 
 ```bash
 python -m unittest tests -v
 ```
 
-Run 61 unit tests covering all operations, edge cases, and CLI integration.
+54 unit tests covering all layers: models, storage, service, and CLI integration.
+
+## Architecture decisions
+
+See [docs/adr/](docs/adr/) for the full Architecture Decision Records:
+
+- **ADR-001** — Language and dependency strategy (Python 3 stdlib)
+- **ADR-002** — Package structure and layering
+- **ADR-003** — Data persistence strategy (JSON file)
+- **ADR-004** — Error handling strategy

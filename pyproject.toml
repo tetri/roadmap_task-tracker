@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "task-tracker"
+version = "1.0.0"
+description = "A simple CLI task manager"
+requires-python = ">=3.9"
+authors = [{ name = "tetri.neto" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[ tool.setuptools.package-data ]
+task_tracker = ["py.typed"]
