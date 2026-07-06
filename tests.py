@@ -3,6 +3,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Optional
 from unittest.mock import patch
 
 # Ensure the source package is importable.
@@ -249,7 +250,7 @@ class TestCliCommands(unittest.TestCase):
         self._file_patch.stop()
         self.tmp.cleanup()
 
-    def _run_command(self, cmd: str, args: list[str]) -> str | None:
+    def _run_command(self, cmd: str, args: list[str]) -> Optional[str]:
         """Run a CLI command and return stdout."""
         with patch("sys.stdout") as mock_stdout:
             try:
