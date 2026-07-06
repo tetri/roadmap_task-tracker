@@ -74,3 +74,11 @@ Each task has the following structure:
 - **status** — `todo`, `in-progress`, or `done`
 - **createdAt** — ISO timestamp of creation
 - **updatedAt** — ISO timestamp of last update
+
+## Testing
+
+```bash
+python -m unittest tests -v
+```
+
+Run 61 unit tests covering all operations, edge cases, and CLI integration.
